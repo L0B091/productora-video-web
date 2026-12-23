@@ -1,16 +1,28 @@
-# Productora De Video — sitio web
+# KYOSHI Producciones — sitio web
 
 Sitio estático (HTML, CSS y JavaScript). No necesita instalar nada ni compilar: los archivos que ves son los que se publican.
+
+## Marca y contacto
+
+| Dato | Valor | Dónde |
+| --- | --- | --- |
+| Nombre | KYOSHI Producciones | `assets/js/config.js` (`marca`) e `index.html` (título, etiquetas `og:`, datos para Google, encabezado y pie) |
+| Eslogan | Tus personajes, en movimiento. | `assets/js/config.js` |
+| WhatsApp | +54 9 11 2722-3607 → https://wa.me/5491127223607 | `assets/js/config.js` (`whatsapp`, `whatsappVisible`, `mensajeWhatsapp`) e `index.html` (enlaces sin JavaScript) |
+| Email | slobodianiuk.e.d@gmail.com | `assets/js/config.js` (`email`) e `index.html` (sección contacto y `action` del formulario) |
+| Instagram, TikTok, YouTube | Todavía no hay: están ocultas | `assets/js/config.js` |
 
 ## Qué falta completar
 
 | Dato | Dónde |
 | --- | --- |
-| Nombre definitivo y eslogan | `assets/js/config.js` |
-| WhatsApp, email, Instagram, TikTok, YouTube | `assets/js/config.js` |
 | Dominio (`TUDOMINIO.com`) | `index.html`, `robots.txt`, `sitemap.xml` |
 
-Mientras un contacto siga como está (`WHATSAPP_NUMERO`, `@usuario`, etc.), el sitio avisa "todavía no está configurado" en vez de abrir un enlace roto.
+Si un contacto queda vacío o como ejemplo (`WHATSAPP_NUMERO`, etc.), el sitio avisa "todavía no está configurado" en vez de abrir un enlace roto.
+
+### Redes sociales
+
+Instagram, TikTok y YouTube están preparadas pero ocultas, porque todavía no hay cuentas. Para mostrar una, abrí `assets/js/config.js` y escribí la cuenta entre las comillas, por ejemplo `instagram: "@kyoshiproducciones"`. Si la dejás vacía (`""`), no aparece.
 
 ## Cambiar nombre, contacto y precios
 
@@ -21,12 +33,13 @@ Abrí `assets/js/config.js`, cambiá **solo lo que está entre comillas** y guar
 
 ### Lo que además hay que cambiar en `index.html`
 
-Google y las vistas previas de WhatsApp o redes leen el HTML, no el archivo de configuración. Cuando tengas el nombre definitivo, usá "buscar y reemplazar":
+Google y las vistas previas de WhatsApp o redes leen el HTML, no el archivo de configuración. Si cambiás el nombre, el email o el WhatsApp, actualizá también `index.html` con "buscar y reemplazar":
 
-1. `Productora De Video` → tu nombre (título, etiquetas `og:`, encabezado y pie).
-2. `email@tudominio.com` → tu email.
-3. Los precios, si querés que se vean bien aunque el navegador no tenga JavaScript (opcional: con JavaScript mandan los de `config.js`).
-4. La imagen que se ve al compartir el link es `assets/img/og.png` (1200×630) y tiene el nombre escrito: reemplazala cuando cambies el nombre.
+1. `KYOSHI Producciones` → el nombre nuevo (título, etiquetas `og:`, encabezado y pie). También en `404.html`.
+2. `slobodianiuk.e.d@gmail.com` → el email nuevo.
+3. `5491127223607` y `+54 9 11 2722-3607` → el WhatsApp nuevo.
+4. Los precios, si querés que se vean bien aunque el navegador no tenga JavaScript (opcional: con JavaScript mandan los de `config.js`).
+5. La imagen que se ve al compartir el link es `assets/img/og.png` (1200×630) y tiene el nombre escrito: reemplazala cuando cambies el nombre.
 
 Los textos (servicios, qué incluye cada paquete, preguntas frecuentes) se editan directo en `index.html`.
 

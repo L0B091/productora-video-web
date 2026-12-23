@@ -19,6 +19,7 @@
   var waOk = /^\d{8,15}$/.test(k.whatsapp || "");
   var mailOk = !!k.email && k.email.indexOf("tudominio.com") === -1 && k.email.indexOf("@") > 0;
   var socialBase = { instagram: "https://instagram.com/", tiktok: "https://www.tiktok.com/@", youtube: "https://www.youtube.com/@" };
+  var waMsg = k.mensajeWhatsapp || ("Hola " + (C.marca || "") + ", quiero pedir un presupuesto");
   var waUrl = function (text) { return "https://wa.me/" + k.whatsapp + "?text=" + encodeURIComponent(text); };
 
   var toast = $("#toast"), toastTimer;
@@ -31,18 +32,21 @@
   function pending(e) { e.preventDefault(); notify("Este contacto todavía no está configurado. Muy pronto."); }
 
   $$("[data-wa]").forEach(function (a) {
-    if (waOk) { a.href = waUrl("Hola! Quiero pedir un presupuesto."); a.target = "_blank"; a.rel = "noopener"; }
+    if (waOk) { a.href = waUrl(waMsg); a.target = "_blank"; a.rel = "noopener"; }
     else if (a.getAttribute("data-wa") === "direct") a.addEventListener("click", pending);
   });
   $$("[data-contact]").forEach(function (a) {
     var type = a.getAttribute("data-contact"), v = k[type] || "";
-    if (type === "whatsapp") { a.textContent = waOk ? "+" + v : v; return; }
+    if (type === "whatsapp") { a.textContent = waOk ? (k.whatsappVisible || "+" + v) : v; return; }
     a.textContent = v;
     if (type === "email") {
       if (mailOk) a.href = "mailto:" + v; else a.addEventListener("click", pending);
-    } else if (v && v !== "@usuario") {
-      a.href = socialBase[type] + v.replace(/^@/, ""); a.target = "_blank"; a.rel = "noopener";
-    } else a.addEventListener("click", pending);
+    } else {
+      // Redes: solo se muestran si tienen cuenta cargada en config.js
+      var li = a.closest("li") || a, on = !!v && v !== "@usuario";
+      li.hidden = !on;
+      if (on) { a.href = socialBase[type] + v.replace(/^@/, ""); a.target = "_blank"; a.rel = "noopener"; }
+    }
   });
 
   /* ---- Precios ---- */

@@ -6,17 +6,19 @@
    ===================================================================== */
 window.SITE_CONFIG = {
   // ---- Marca --------------------------------------------------------
-  marca: "Productora De Video",          // TODO: nombre definitivo
+  marca: "KYOSHI Producciones",
   eslogan: "Tus personajes, en movimiento.",
   ubicacion: "Buenos Aires, Argentina",
 
-  // ---- Contacto (TODO: completar; lo que quede como está no se activa)
+  // ---- Contacto (lo que quede vacío o como ejemplo no se muestra)
   contacto: {
-    whatsapp: "WHATSAPP_NUMERO",         // TODO: solo números, ej. 54911XXXXXXXX
-    email: "email@tudominio.com",        // TODO
-    instagram: "@usuario",               // TODO
-    tiktok: "@usuario",                  // TODO
-    youtube: "@usuario",                 // TODO
+    whatsapp: "5491127223607",           // solo números, con código de país
+    whatsappVisible: "+54 9 11 2722-3607", // cómo se muestra el número
+    mensajeWhatsapp: "Hola KYOSHI Producciones, quiero pedir un presupuesto", // texto ya escrito al abrir WhatsApp
+    email: "slobodianiuk.e.d@gmail.com",
+    instagram: "",                       // vacío = no se muestra. Para sumarla: "@tucuenta"
+    tiktok: "",                          // vacío = no se muestra. Para sumarla: "@tucuenta"
+    youtube: "",                         // vacío = no se muestra. Para sumarla: "@tucuenta"
     // Opcional: pegá tu dirección de Formspree para recibir el formulario sin abrir el correo.
     // formspree: "https://formspree.io/f/TU_CODIGO",
     formspree: ""
