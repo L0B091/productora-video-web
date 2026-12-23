@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: poné tu dominio
+Sitemap: https://TUDOMINIO.com/sitemap.xml

@@ -1,0 +1,1 @@
+Copiá acá tus videos (.mp4 y/o .webm) y completá la ruta en assets/js/config.js. Guía en README.md.
