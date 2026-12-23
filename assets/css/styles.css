@@ -48,6 +48,15 @@ nav a:hover{color:var(--txt)}
 @media (max-width:480px){.btns .btn{width:100%}}
 
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(3rem,8vw,6.5rem) 0}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:#0b0a12 url("../videos/06-hero-reel.jpg") center/cover no-repeat}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .8s}
+.hero-bg video.on{opacity:1}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,18,.94) 0%,rgba(11,10,18,.86) 40%,rgba(11,10,18,.55) 70%,rgba(11,10,18,.5) 100%),linear-gradient(180deg,rgba(11,10,18,.55) 0%,rgba(11,10,18,.15) 35%,rgba(11,10,18,.9) 100%)}
+@media (max-width:939px){.hero-bg::after{background:linear-gradient(180deg,rgba(11,10,18,.82) 0%,rgba(11,10,18,.78) 55%,rgba(11,10,18,.94) 100%)}}
+.hero .lead{text-shadow:0 1px 12px rgba(11,10,18,.8)}
+.hero h1{text-shadow:0 2px 18px rgba(11,10,18,.7)}
+.tags li{background:rgba(11,10,18,.45)}
+.screen{background:linear-gradient(160deg,rgba(36,29,66,.82),rgba(16,14,27,.88))}
 .hero::before,.hero::after{content:"";position:absolute;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(20px);animation:drift 16s ease-in-out infinite alternate}
 .hero::before{background:radial-gradient(circle,rgba(140,123,255,.32),transparent 62%);top:-32vmax;left:-26vmax}
 .hero::after{background:radial-gradient(circle,rgba(255,107,129,.22),transparent 62%);bottom:-38vmax;right:-26vmax;animation-delay:-7s}

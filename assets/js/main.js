@@ -104,6 +104,15 @@
   /* ---- Galería ---- */
   var names = { cortos: "Cortometrajes", personajes: "Personajes", publicidad: "Publicidad", redes: "Redes" };
   var gallery = $("#gallery");
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var autoVideos = [];
+  function addSources(v, webm, mp4) {
+    [["webm", webm, "video/webm"], ["mp4", mp4, "video/mp4"]].forEach(function (s) {
+      if (!s[1]) return;
+      var src = el("source"); src.src = s[1]; src.type = s[2]; v.appendChild(src);
+    });
+  }
+  function safePlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   (C.clips || []).forEach(function (c) {
     var fig = el("figure");
     fig.className = "clip " + (c.formato === "vertical" ? "vertical" : "horizontal");
@@ -113,27 +122,52 @@
     v.poster = c.poster;
     v.setAttribute("aria-label", c.titulo + (ready ? "" : ": muestra en preparación, imagen ilustrativa"));
     if (ready) {
+      addSources(v, c.webm, c.mp4);
+      v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
+      v.loop = true; v.setAttribute("loop", "");
       v.controls = true;
-      [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function (s) {
-        if (!c[s[0]]) return;
-        var src = el("source"); src.src = c[s[0]]; src.type = s[1]; v.appendChild(src);
+      v.setAttribute("disablepictureinpicture", "");
+      v.addEventListener("play", function () {
+        $$("video", gallery).forEach(function (o) { if (o !== v && !o.muted) o.pause(); });
       });
-      v.addEventListener("play", function () { $$("video", gallery).forEach(function (o) { if (o !== v) o.pause(); }); });
+      autoVideos.push(v);
     }
     fig.appendChild(v);
     var cap = el("figcaption", c.titulo);
-    cap.appendChild(el("small", (names[c.categoria] || c.categoria) + " · " + (c.formato === "vertical" ? "9:16" : "16:9")));
+    cap.appendChild(el("small", (c.etiqueta || names[c.categoria] || c.categoria) + " · " + (c.formato === "vertical" ? "9:16" : "16:9")));
     fig.appendChild(cap);
     if (!ready) { var tag = el("span", "Muy pronto"); tag.className = "soon"; fig.appendChild(tag); }
     gallery.appendChild(fig);
   });
+  // Reproducir en silencio cuando el clip se ve y pausar cuando sale de pantalla.
+  if (autoVideos.length && !reduced && !saveData && "IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        var v = x.target;
+        if (x.isIntersecting && x.intersectionRatio >= 0.35) {
+          if (!v.dataset.userPaused) safePlay(v);
+        } else if (!v.paused) {
+          v.dataset.autoPause = "1";
+          v.pause();
+        }
+      });
+    }, { threshold: [0, 0.35, 0.6] });
+    autoVideos.forEach(function (v) {
+      v.addEventListener("pause", function () {
+        if (v.dataset.autoPause) { delete v.dataset.autoPause; return; }
+        if (!v.ended) v.dataset.userPaused = "1"; // el visitante lo pausó: no lo reanudamos solos
+      });
+      v.addEventListener("play", function () { delete v.dataset.userPaused; });
+      vio.observe(v);
+    });
+  }
   $$("[data-filter]").forEach(function (b) {
     b.addEventListener("click", function () {
       var f = b.getAttribute("data-filter");
       $$("[data-filter]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
       $$(".clip", gallery).forEach(function (fig) {
         fig.hidden = f !== "todos" && fig.getAttribute("data-cat") !== f;
-        if (fig.hidden) $("video", fig).pause();
+        if (fig.hidden) { var v = $("video", fig); if (!v.paused) { v.dataset.autoPause = "1"; v.pause(); } }
       });
     });
   });
@@ -145,6 +179,23 @@
     hv.autoplay = !reduced; hv.controls = true;
     hv.setAttribute("aria-label", "Reel de trabajos");
     $("#reel").replaceChildren(hv);
+  }
+
+  /* ---- Video de fondo de la portada ---- */
+  var hb = $("#hero-bg-video");
+  if (hb && C.heroFondo !== false) {
+    hb.muted = true; hb.defaultMuted = true;
+    if (!reduced && !saveData) {
+      addSources(hb, hb.getAttribute("data-webm"), hb.getAttribute("data-mp4"));
+      hb.load();
+      hb.addEventListener("playing", function () { hb.classList.add("on"); });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (x) { if (x.isIntersecting) safePlay(hb); else hb.pause(); });
+        }, { threshold: 0.05 }).observe(hb);
+      } else safePlay(hb);
+    }
+    // Con movimiento reducido o ahorro de datos queda solo el poster.
   }
 
   /* ---- Menú móvil ---- */

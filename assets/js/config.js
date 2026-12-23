@@ -23,7 +23,8 @@ window.SITE_CONFIG = {
   },
 
   // ---- Video principal de la portada (opcional) ----------------------
-  reel: "",                              // ej. "assets/videos/reel.mp4"
+  reel: "",                              // opcional: video dentro del recuadro de la portada. ej. "assets/videos/reel.mp4"
+  heroFondo: true,                       // video de fondo de la portada (assets/videos/06-hero-reel.*)
 
   // ---- Precios -------------------------------------------------------
   notaPrecios: "Precios en pesos sujetos a actualización mensual. Referencia: dólar blue $1.705 al 22/12/2026.",
@@ -54,16 +55,15 @@ window.SITE_CONFIG = {
 
   // ---- Clips de muestra ----------------------------------------------
   // Para sumar un clip real: copiá el archivo a assets/videos/ y completá "mp4" (y/o "webm").
-  // categoria: cortos | personajes | publicidad | redes
+  // Sin "mp4" ni "webm", la tarjeta muestra el poster con la etiqueta "Muy pronto".
+  // categoria: cortos | personajes | publicidad | redes   (define el filtro)
+  // etiqueta:  texto chico debajo del título
   // formato:   horizontal | vertical
   clips: [
-    { titulo: "Cortometraje",            categoria: "cortos",     formato: "horizontal", mp4: "", webm: "", poster: "assets/img/posters/corto.svg" },
-    { titulo: "Mascota de marca",        categoria: "personajes", formato: "vertical",   mp4: "", webm: "", poster: "assets/img/posters/mascota.svg" },
-    { titulo: "Spot publicitario",       categoria: "publicidad", formato: "horizontal", mp4: "", webm: "", poster: "assets/img/posters/spot.svg" },
-    { titulo: "Promo para redes",        categoria: "redes",      formato: "vertical",   mp4: "", webm: "", poster: "assets/img/posters/promo.svg" },
-    { titulo: "Loops para juegos",       categoria: "personajes", formato: "horizontal", mp4: "", webm: "", poster: "assets/img/posters/loops.svg" },
-    { titulo: "Anuncio con variantes",   categoria: "publicidad", formato: "vertical",   mp4: "", webm: "", poster: "assets/img/posters/anuncio.svg" },
-    { titulo: "Trailer / cinemática",    categoria: "cortos",     formato: "horizontal", mp4: "", webm: "", poster: "assets/img/posters/trailer.svg" },
-    { titulo: "Serie mensual",           categoria: "redes",      formato: "vertical",   mp4: "", webm: "", poster: "assets/img/posters/serie.svg" }
+    { titulo: "Historias cortas que emocionan.",                        etiqueta: "Cortometrajes",    categoria: "cortos",     formato: "horizontal", mp4: "assets/videos/04-cortometraje.mp4",    webm: "assets/videos/04-cortometraje.webm",    poster: "assets/videos/04-cortometraje.jpg" },
+    { titulo: "Personaje en 3D para tu juego o app.",                   etiqueta: "Devs y creadores", categoria: "personajes", formato: "horizontal", mp4: "assets/videos/02-personaje-juego.mp4", webm: "assets/videos/02-personaje-juego.webm", poster: "assets/videos/02-personaje-juego.jpg" },
+    { titulo: "Una mascota que le da la bienvenida a tus clientes.",    etiqueta: "Comercios",        categoria: "personajes", formato: "vertical",   mp4: "assets/videos/01-mascota-comercio.mp4", webm: "assets/videos/01-mascota-comercio.webm", poster: "assets/videos/01-mascota-comercio.jpg" },
+    { titulo: "Personajes que dan vida a tus redes.",                   etiqueta: "Redes",            categoria: "redes",      formato: "vertical",   mp4: "assets/videos/05-contenido-redes.mp4",  webm: "assets/videos/05-contenido-redes.webm",  poster: "assets/videos/05-contenido-redes.jpg" },
+    { titulo: "Tu producto como protagonista.",                        etiqueta: "Publicidad",       categoria: "publicidad", formato: "horizontal", mp4: "assets/videos/03-spot-publicitario.mp4", webm: "assets/videos/03-spot-publicitario.webm", poster: "assets/videos/03-spot-publicitario.jpg" }
   ]
 };

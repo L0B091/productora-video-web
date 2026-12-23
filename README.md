@@ -8,7 +8,6 @@ Sitio estático (HTML, CSS y JavaScript). No necesita instalar nada ni compilar:
 | --- | --- |
 | Nombre definitivo y eslogan | `assets/js/config.js` |
 | WhatsApp, email, Instagram, TikTok, YouTube | `assets/js/config.js` |
-| Clips de muestra y reel de portada | `assets/videos/` + `assets/js/config.js` |
 | Dominio (`TUDOMINIO.com`) | `index.html`, `robots.txt`, `sitemap.xml` |
 
 Mientras un contacto siga como está (`WHATSAPP_NUMERO`, `@usuario`, etc.), el sitio avisa "todavía no está configurado" en vez de abrir un enlace roto.
@@ -31,21 +30,40 @@ Google y las vistas previas de WhatsApp o redes leen el HTML, no el archivo de c
 
 Los textos (servicios, qué incluye cada paquete, preguntas frecuentes) se editan directo en `index.html`.
 
-## Sumar clips
+## Clips de muestra
 
-1. Exportá el video en MP4 (H.264). Ideal: 1280×720 (horizontal) o 720×1280 (vertical), menos de 10 MB.
-2. Copialo a `assets/videos/`. Nombres sin espacios ni acentos: `spot-cafe.mp4`.
-3. En `config.js`, completá la línea del clip:
+En `assets/videos/` están los clips que pasaron la revisión de coherencia, cada uno en `.mp4`, `.webm` y `.jpg` (imagen de portada):
+
+| Archivo | Formato | Tarjeta |
+| --- | --- | --- |
+| `01-mascota-comercio` | 9:16 | Comercios |
+| `02-personaje-juego` | 16:9 | Devs y creadores |
+| `04-cortometraje` | 16:9 | Cortometrajes |
+| `05-contenido-redes` | 9:16 | Redes |
+| `03-spot-publicitario` | 16:9 | Publicidad |
+| `06-hero-reel` | 16:9 | Fondo de la portada |
+
+La galería y los filtros se arman desde la lista `clips` de `config.js`.
+
+Los clips se reproducen solos, en silencio y en loop, cuando aparecen en pantalla, y se pausan al salir. Si el visitante pausa uno con los controles, no se reanuda solo.
+
+El fondo de la portada es `06-hero-reel`, con una capa oscura encima para que el título se lea. Si el visitante pidió reducir el movimiento o tiene activado el ahorro de datos, se muestra solo la imagen fija. Para desactivarlo: `heroFondo: false` en `config.js`.
+
+### Sumar o cambiar un clip
+
+1. Exportá el video en MP4 (H.264) y, si podés, también en WebM. Ideal: 1280×720 (horizontal) o 720×1280 (vertical), menos de 10 MB.
+2. Copialo a `assets/videos/` junto con una captura `.jpg`. Nombres sin espacios ni acentos: `spot-cafe.mp4`.
+3. En `config.js`, completá la línea del clip :
 
 ```js
-{ titulo: "Spot del café", categoria: "publicidad", formato: "horizontal", mp4: "assets/videos/spot-cafe.mp4", webm: "", poster: "assets/img/posters/spot.svg" },
+{ titulo: "Spot del café", etiqueta: "Publicidad", categoria: "publicidad", formato: "horizontal", mp4: "assets/videos/spot-cafe.mp4", webm: "assets/videos/spot-cafe.webm", poster: "assets/videos/spot-cafe.jpg" },
 ```
 
-- `categoria`: `cortos`, `personajes`, `publicidad` o `redes`.
+- `categoria`: `cortos`, `personajes`, `publicidad` o `redes` (define en qué filtro aparece).
+- `etiqueta`: el texto chico debajo del título.
 - `formato`: `horizontal` o `vertical`.
-- `poster`: la imagen que se ve antes de tocar play. Podés poner una captura tuya (`.jpg`).
+- `poster`: la imagen que se ve antes de que cargue el video.
 - Para sumar clips, copiá una línea entera. Para sacar uno, borrala.
-- Video de la portada: `reel: "assets/videos/reel.mp4"`.
 
 ## Formulario de contacto
 
